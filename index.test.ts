@@ -42,7 +42,7 @@ test("indent ignores a type wrapped after its colon but checks its members", asy
 
 test("vitest setup files get the test rules", async () => {
   for (const file of ["vitest.setup.ts", "vitest.setup.browser.ts"]) {
-    expect((await eslint.calculateConfigForFile(file)).rules["unicorn/no-global-object-property-assignment"]).toEqual([0]);
+    expect((await eslint.calculateConfigForFile(file))!.rules!["unicorn/no-global-object-property-assignment"]).toEqual([0]);
   }
 });
 

@@ -40,6 +40,11 @@ test("indent ignores a type wrapped after its colon but checks its members", asy
   expect(messages.filter(msg => msg.ruleId === "@stylistic/indent").map(msg => msg.line)).toEqual([8]);
 });
 
+test("no-restricted-syntax reports fragment shorthand and React namespace opening tags", async () => {
+  const [{messages}] = await eslint.lintText("import * as React from \"react\";\nexport const a = <></>;\nexport const b = <React.Fragment></React.Fragment>;\n", {filePath: "tests/react.tsx"});
+  expect(messages.filter(msg => msg.ruleId === "no-restricted-syntax").map(msg => msg.line)).toEqual([2, 3]);
+});
+
 test("vitest setup files get the test rules", async () => {
   for (const file of ["vitest.setup.ts", "vitest.setup.browser.ts"]) {
     expect((await eslint.calculateConfigForFile(file))!.rules!["unicorn/no-global-object-property-assignment"]).toEqual([0]);

@@ -31,14 +31,18 @@ const noRestrictedSyntax = [
   "ForInStatement",
   // "LabeledStatement", // consider enabling later, in use
   {
-    // value position (React.useState) and type position (React.ReactNode)
-    selector: "MemberExpression[object.name='React'], TSQualifiedName[left.name='React']",
+    // value (React.useState), type (React.ReactNode) and JSX (<React.Fragment>, opening tag only) positions
+    selector: "MemberExpression[object.name='React'], TSQualifiedName[left.name='React'], JSXOpeningElement > JSXMemberExpression[object.name='React']",
     message: "Import from 'react' by name instead of the React namespace.",
   },
   {
     // explicit boolean props: `<C prop={true}/>` not the `<C prop/>` shorthand
     selector: "JSXAttribute[value=null]",
     message: "Set boolean JSX props explicitly, e.g. `prop={true}`.",
+  },
+  {
+    selector: "JSXFragment",
+    message: "Use `<Fragment>` instead of the `<>` shorthand.",
   },
 ];
 
@@ -196,7 +200,7 @@ const jsxRules: Linter.RulesRecord = {
   "@stylistic/jsx-quotes": [0],
   "@stylistic/jsx-self-closing-comp": [2],
   "@stylistic/jsx-shorthand-boolean": [0], // explicit `prop={true}` is enforced via no-restricted-syntax
-  "@stylistic/jsx-shorthand-fragment": [0], // `<Fragment>` is preferred over `<>`
+  "@stylistic/jsx-shorthand-fragment": [0], // `<Fragment>` is enforced via no-restricted-syntax
   "@stylistic/jsx-tag-spacing": [2, {beforeSelfClosing: "never", beforeClosing: "never"}],
   "@stylistic/jsx-wrap-multilines": [2],
   "jsx-a11y/alt-text": [0],

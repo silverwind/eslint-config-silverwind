@@ -295,8 +295,7 @@ const config: Array<Linter.Config> = [
       unicorn,
     },
     settings: {
-      "import-x/extensions": jsTsExts.map(ext => `.${ext}`),
-      "import-x/parsers": {"@typescript-eslint/parser": jsTsExts.map(ext => `.${ext}`)},
+      "import-x/parsers-next": [{parser: typescriptParser, extensions: jsTsExts}],
       "import-x/resolver": {"eslint-import-resolver-typescript": true},
       "react-x": {
         additionalEffectHooks: "/^(useEffectOnce|useLayoutEffectOnce)$/",
@@ -577,9 +576,10 @@ const config: Array<Linter.Config> = [
       "import-x/no-rename-default": [0],
       "import-x/no-restricted-paths": [0],
       "import-x/no-self-import": [2],
+      "import-x/no-self-package-import": [2],
       "import-x/no-unassigned-import": [0],
       "import-x/no-unresolved": [2, {"commonjs": true, "ignore": ["\\?.+$"]}],
-      "import-x/no-unused-modules": [0, {"unusedExports": true, "ignoreUnusedTypeExports": true}], // https://github.com/un-ts/eslint-plugin-import-x/pull/358
+      "import-x/no-unused-modules": [0, {"unusedExports": true, "ignoreUnusedTypeExports": true}], // flags every story and config file export
       "import-x/no-useless-path-segments": [2, {"commonjs": true}],
       "import-x/no-webpack-loader-syntax": [2],
       "import-x/order": [0],

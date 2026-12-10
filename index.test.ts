@@ -45,6 +45,11 @@ test("no-restricted-syntax reports fragment shorthand and React namespace openin
   expect(messages.filter(msg => msg.ruleId === "no-restricted-syntax").map(msg => msg.line)).toEqual([2, 3]);
 });
 
+test("no-empty-object-type allows empty interfaces but not empty type literals", async () => {
+  const [{messages}] = await eslint.lintText("export interface A {}\nexport type B = {};\n", {filePath: "index.ts"});
+  expect(messages.filter(msg => msg.ruleId === "@typescript-eslint/no-empty-object-type").map(msg => msg.line)).toEqual([2]);
+});
+
 test("vitest setup files get the test rules", async () => {
   for (const file of ["vitest.setup.ts", "vitest.setup.browser.ts"]) {
     expect((await eslint.calculateConfigForFile(file))!.rules!["unicorn/no-global-object-property-assignment"]).toEqual([0]);

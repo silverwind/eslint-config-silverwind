@@ -415,7 +415,7 @@ const config: Array<Linter.Config> = [
       "@typescript-eslint/no-duplicate-type-constituents": [2, {ignoreUnions: true}],
       "@typescript-eslint/no-dynamic-delete": [0],
       "@typescript-eslint/no-empty-function": [0],
-      "@typescript-eslint/no-empty-object-type": [2],
+      "@typescript-eslint/no-empty-object-type": [2, {allowInterfaces: "always"}],
       "@typescript-eslint/no-explicit-any": [0],
       "@typescript-eslint/no-extra-non-null-assertion": [2],
       "@typescript-eslint/no-extraneous-class": [0],

@@ -1,6 +1,6 @@
 {
   "name": "eslint-config-silverwind",
-  "version": "161.0.1",
+  "version": "162.0.0",
   "description": "Exhaustive ESLint configuration",
   "author": "silverwind <me@silverwind.io>",
   "repository": {

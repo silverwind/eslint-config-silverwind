@@ -7,7 +7,7 @@ const args = argv.slice(2);
 try {
   execFileSync("pnpm", ["exec", "eslint", ...Object.entries({
     "--flag": "unstable_native_nodejs_ts_config",
-    "--concurrency": "2",
+    "--concurrency": "3",
   }).filter(([flag]) => !args.includes(flag)).flat(), ...args], {
     stdio: "inherit",
     env: {...env, NODE_OPTIONS: `${env.NODE_OPTIONS ?? ""} --disable-warning=ESLintPoorConcurrencyWarning`},
